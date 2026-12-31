@@ -1,0 +1,12 @@
+services:
+  fleet-ai:
+    build: .
+    image: fleet-ai:local
+    container_name: fleet-ai
+    restart: unless-stopped
+    labels:
+      - "wud.watch=false"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/data
