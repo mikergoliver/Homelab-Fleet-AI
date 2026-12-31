@@ -355,7 +355,7 @@ def triage_message(cfg: Config, msg: dict[str, Any], dry_run: bool = False) -> d
 
     try:
         triage, model_used, elapsed = chat_json(
-            cfg, TRIAGE_SYSTEM_PROMPT_TEMPLATE.format(fleet_context=cfg.fleet_description()), user_prompt, num_predict=600, temperature=0.15
+            cfg, TRIAGE_SYSTEM_PROMPT_TEMPLATE.replace("{fleet_context}", cfg.fleet_description()), user_prompt, num_predict=600, temperature=0.15
         )
     except Exception as exc:
         log.warning("Ollama triage failed: %s", exc)

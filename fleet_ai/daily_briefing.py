@@ -369,7 +369,7 @@ def synthesize_briefing(
     )
 
     try:
-        result, model_used, elapsed = chat_json(cfg, SYSTEM_PROMPT_TEMPLATE.format(fleet_context=cfg.fleet_description()), user_prompt, num_predict=3072, temperature=0.2)
+        result, model_used, elapsed = chat_json(cfg, SYSTEM_PROMPT_TEMPLATE.replace("{fleet_context}", cfg.fleet_description()), user_prompt, num_predict=3072, temperature=0.2)
     except Exception as exc:
         log.warning("Falling back to deterministic briefing: %s", exc)
         return build_offline_fallback(snap, floor, flags, str(exc)), "deterministic-fallback", 0.0

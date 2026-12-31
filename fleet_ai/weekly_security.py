@@ -402,7 +402,7 @@ def run_weekly_security(cfg: Config, dry_run: bool = False) -> dict[str, Any]:
     )
 
     try:
-        raw, model_used, elapsed = chat_json(cfg, SECURITY_SYSTEM_PROMPT_TEMPLATE.format(fleet_context=cfg.fleet_description()), user_prompt, num_predict=2400, temperature=0.2)
+        raw, model_used, elapsed = chat_json(cfg, SECURITY_SYSTEM_PROMPT_TEMPLATE.replace("{fleet_context}", cfg.fleet_description()), user_prompt, num_predict=2400, temperature=0.2)
         status = str(raw.get("overall_status") or floor).upper().strip()
         if status not in STATUS_RANK:
             status = floor
